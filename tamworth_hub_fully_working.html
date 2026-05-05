@@ -1,0 +1,506 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --coral:#E8412C;--coral-d:#C2341F;--coral-l:#FDECEA;
+  --navy:#1A1F36;--navy2:#2D3155;
+  --green:#00A870;--green-l:#E6F7F1;
+  --bg:#fff;--bg2:#F7F7F5;--bg3:#F2F2EE;
+  --border:#E8E8E4;--muted:#6B6F80;--text:#1A1F36;
+  --f:'Poppins',sans-serif;
+}
+body{font-family:var(--f);color:var(--text);background:var(--bg);font-size:15px;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--f);cursor:pointer}
+
+/* TOP BAR */
+.topbar{background:var(--navy);padding:7px 24px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.topbar-l{color:rgba(255,255,255,.7);font-size:11.5px;font-weight:500}
+.topbar-l strong{color:#FFD166}
+.topbar-r{display:flex;gap:14px}
+.topbar-r a{color:rgba(255,255,255,.6);font-size:11.5px;text-decoration:none;transition:color .15s}
+.topbar-r a:hover{color:#fff}
+
+/* NAV */
+nav{background:#fff;border-bottom:1.5px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:66px;position:sticky;top:0;z-index:300}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:36px;height:36px;background:var(--coral);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:15px}
+.logo-text{font-weight:800;font-size:14px;color:var(--navy);line-height:1.2}
+.logo-text span{display:block;font-size:10px;font-weight:500;color:var(--muted)}
+.nav-links{display:flex;gap:2px}
+.nl{background:none;border:none;padding:7px 12px;border-radius:7px;font-size:13px;font-weight:600;color:var(--muted);transition:all .15s}
+.nl:hover,.nl.on{color:var(--navy);background:var(--bg2)}
+.nav-acts{display:flex;gap:8px;align-items:center}
+.btn-g{background:none;border:1.5px solid var(--border);color:var(--navy);padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;transition:all .15s}
+.btn-g:hover{border-color:var(--navy)}
+.btn-c{background:var(--coral);color:#fff;border:none;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:700;transition:background .15s}
+.btn-c:hover{background:var(--coral-d)}
+
+/* HERO */
+.hero{background:var(--navy);padding:52px 24px 0;overflow:hidden;position:relative}
+.hero-in{max-width:660px;margin:0 auto;position:relative;z-index:2}
+.hero-kicker{display:inline-block;background:rgba(232,65,44,.2);color:#FF9D8E;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:18px;border:1px solid rgba(232,65,44,.3)}
+.hero h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:14px;letter-spacing:-.5px}
+.hero h1 em{color:var(--coral);font-style:normal}
+.hero-sub{color:rgba(255,255,255,.62);font-size:.93rem;line-height:1.7;margin-bottom:28px;max-width:500px}
+
+/* AI SEARCH BAR */
+.search-wrap{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.25);margin-bottom:36px}
+.search-top{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.search-lbl{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;border-right:1.5px solid var(--border);padding-right:12px;margin-right:2px}
+#s-input{flex:1;border:none;outline:none;font-family:var(--f);font-size:14px;color:var(--text);background:transparent;min-width:0}
+#s-input::placeholder{color:var(--muted)}
+#s-btn{background:var(--coral);color:#fff;border:none;padding:10px 20px;border-radius:9px;font-size:13px;font-weight:700;transition:background .15s;white-space:nowrap}
+#s-btn:hover{background:var(--coral-d)}
+.search-pills{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 12px;border-top:1px solid var(--border)}
+.s-pill{background:var(--bg2);border:1px solid var(--border);color:var(--muted);font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:20px;cursor:pointer;transition:all .15s;margin-top:8px}
+.s-pill:hover{background:var(--coral-l);border-color:var(--coral);color:var(--coral-d)}
+/* AI result box */
+#ai-result{display:none;padding:16px 20px;border-top:1.5px solid var(--border);background:var(--bg2)}
+#ai-result .ai-label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--coral);margin-bottom:8px}
+#ai-result .ai-text{font-size:13.5px;color:var(--text);line-height:1.65}
+.ai-loading{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.dots span{animation:blink 1.2s infinite;opacity:0}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:0}40%{opacity:1}}
+
+/* HERO STATS */
+.hero-stats{display:flex;border-top:1px solid rgba(255,255,255,.1);margin-top:36px}
+.h-stat{flex:1;text-align:center;padding:20px 8px;border-right:1px solid rgba(255,255,255,.1)}
+.h-stat:last-child{border-right:none}
+.h-stat-n{font-size:1.7rem;font-weight:800;color:#fff;line-height:1}
+.h-stat-l{font-size:11px;color:rgba(255,255,255,.45);margin-top:3px}
+
+/* SECTION */
+section{padding:52px 24px}
+.sec-in{max-width:660px;margin:0 auto}
+.sec-kicker{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+.sec-title{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:10px;letter-spacing:-.2px}
+.sec-sub{color:var(--muted);font-size:.92rem;line-height:1.7;margin-bottom:36px}
+
+/* PILLARS */
+.pillars-sec{background:var(--navy);padding:40px 24px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.pillar{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:22px;transition:background .2s}
+.pillar:hover{background:rgba(255,255,255,.1)}
+.pillar-ico{font-size:26px;margin-bottom:12px}
+.pillar h3{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
+.pillar p{font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:14px}
+.pillar a{color:#FF9D8E;font-size:12.5px;font-weight:700;text-decoration:none}
+.pillar a:hover{color:#fff}
+
+/* ROADMAP */
+.roadmap-sec{background:var(--bg2)}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-n{min-width:38px;height:38px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;flex-shrink:0}
+.step h3{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.step p{font-size:13px;color:var(--muted);line-height:1.6}
+.step-link{display:inline-block;margin-top:7px;background:var(--coral-l);color:var(--coral-d);font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;text-decoration:none;transition:background .15s}
+.step-link:hover{background:#FAD4CF}
+
+/* DIRECTORY */
+.dir-sec{background:#fff}
+.dir-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:28px}
+.dtab{background:var(--bg2);border:1.5px solid var(--border);color:var(--muted);font-size:12.5px;font-weight:600;padding:7px 16px;border-radius:30px;border:1.5px solid var(--border);transition:all .15s}
+.dtab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dtab:hover:not(.on){border-color:var(--navy);color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
+.card{background:#fff;border:1.5px solid var(--border);border-radius:13px;padding:18px;display:flex;flex-direction:column;transition:all .2s}
+.card:hover{border-color:var(--coral);transform:translateY(-2px);box-shadow:0 6px 22px rgba(232,65,44,.08)}
+.card-ico{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.card h4{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:5px;line-height:1.3}
+.spec{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;margin-bottom:9px}
+.card p{font-size:12.5px;color:var(--muted);line-height:1.55;flex:1;margin-bottom:14px}
+.card-links{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.card-link{font-size:11.5px;color:var(--coral);font-weight:600;text-decoration:none;display:flex;align-items:center;gap:4px}
+.card-link:hover{text-decoration:underline}
+.vbtn{border:1.5px solid var(--navy);color:var(--navy);background:transparent;padding:7px;border-radius:7px;font-size:12px;font-weight:700;transition:all .2s;text-align:center;text-decoration:none;display:block}
+.vbtn:hover{background:var(--navy);color:#fff}
+.t-l{background:#EFF6FF;color:#1D4ED8}.i-l{background:#EFF6FF}
+.t-f{background:#ECFDF5;color:#065F46}.i-f{background:#ECFDF5}
+.t-p{background:#FFF7ED;color:#9A3412}.i-p{background:#FFF7ED}
+.t-lo{background:#F5F3FF;color:#5B21B6}.i-lo{background:#F5F3FF}
+.t-in{background:#FFF1F2;color:#9F1239}.i-in{background:#FFF1F2}
+.t-m{background:#FEF9C3;color:#854D0E}.i-m{background:#FEF9C3}
+
+/* FUNDING */
+.fund-sec{background:var(--bg2)}
+.fund-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px}
+.fc{background:#fff;border:1.5px solid var(--border);border-radius:13px;padding:18px;transition:border-color .2s}
+.fc:hover{border-color:var(--green)}
+.fc h4{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.fc-amt{font-size:1.3rem;font-weight:800;color:var(--green);margin-bottom:5px}
+.fc p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:10px}
+.fc-badge{display:inline-block;background:var(--green-l);color:#065F46;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:7px}
+.fc a{font-size:12px;font-weight:700;color:var(--coral);text-decoration:none}
+.fc a:hover{text-decoration:underline}
+
+/* EVENTS */
+.ev-sec{background:#fff}
+.ev-list{display:flex;flex-direction:column;gap:10px}
+.ev{background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s;text-decoration:none;color:inherit}
+.ev:hover{border-color:var(--coral)}
+.ev-dt{min-width:50px;text-align:center;background:var(--coral);border-radius:9px;padding:8px 4px;color:#fff;flex-shrink:0}
+.ev-day{font-size:20px;font-weight:800;line-height:1}
+.ev-mon{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;opacity:.85}
+.ev h4{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.ev p{font-size:12.5px;color:var(--muted);line-height:1.5}
+.ev-chip{display:inline-block;margin-top:5px;background:var(--bg3);color:var(--muted);font-size:10.5px;font-weight:600;padding:2px 9px;border-radius:9px}
+.ev-ext{font-size:11px;color:var(--coral);font-weight:600;margin-top:4px;display:block}
+
+/* PARTNERS */
+.partners-sec{background:var(--bg2);padding:36px 24px}
+.p-lbl{text-align:center;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.p-strip{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.p-logo{background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:9px 16px;font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;transition:all .15s;white-space:nowrap}
+.p-logo:hover{border-color:var(--navy);color:var(--navy)}
+
+/* STORY */
+.story-sec{background:#fff}
+.story-card{background:var(--bg2);border-radius:14px;padding:24px;display:flex;gap:20px;align-items:flex-start;border:1.5px solid var(--border)}
+.s-av{width:56px;height:56px;min-width:56px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff}
+.s-quote{font-size:14.5px;font-style:italic;color:var(--navy);line-height:1.6;font-weight:500;margin-bottom:10px}
+.s-name{font-size:13px;font-weight:700;color:var(--navy)}
+.s-role{font-size:12px;color:var(--muted)}
+
+/* CTA */
+.cta-sec{background:var(--coral);padding:56px 24px;text-align:center}
+.cta-sec h2{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:800;color:#fff;margin-bottom:10px;letter-spacing:-.3px}
+.cta-sec p{color:rgba(255,255,255,.72);font-size:.93rem;max-width:460px;margin:0 auto 24px}
+.cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-w{background:#fff;color:var(--coral);border:none;padding:12px 26px;border-radius:9px;font-size:14px;font-weight:800;transition:background .15s;text-decoration:none}
+.btn-w:hover{background:#FFF0EE}
+.btn-cl{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);padding:12px 26px;border-radius:9px;font-size:14px;font-weight:700;transition:all .15s;text-decoration:none}
+.btn-cl:hover{border-color:#fff}
+
+/* FOOTER */
+footer{background:var(--navy);padding:28px 24px;text-align:center}
+.footer-logo{font-size:15px;font-weight:800;color:#fff;margin-bottom:10px}
+.footer-logo em{color:var(--coral);font-style:normal}
+.footer-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.footer-links a{color:rgba(255,255,255,.5);font-size:12px;text-decoration:none;transition:color .15s}
+.footer-links a:hover{color:#fff}
+footer p{color:rgba(255,255,255,.25);font-size:11px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-l"><strong>Free support:</strong> Tamworth Borough Council Economic Development — <strong>business@tamworth.gov.uk</strong></div>
+  <div class="topbar-r">
+    <a href="https://www.tamworth.gov.uk/business/help-business/funding-and-support" target="_blank">Become an Adviser</a>
+    <a href="https://www.tamworth.gov.uk/business" target="_blank">Council Business Portal</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark">TH</div>
+    <div class="logo-text">Tamworth Hub<span>Staffordshire's Enterprise Portal</span></div>
+  </div>
+  <div class="nav-links">
+    <button class="nl on" onclick="scrollTo('#search-wrap')">Find Support</button>
+    <button class="nl" onclick="scrollTo('#dir-sec')">Directory</button>
+    <button class="nl" onclick="scrollTo('#fund-sec')">Funding</button>
+    <button class="nl" onclick="scrollTo('#ev-sec')">Events</button>
+    <button class="nl" onclick="scrollTo('#roadmap-sec')">Roadmap</button>
+  </div>
+  <div class="nav-acts">
+    <a href="https://www.tamworth.gov.uk/business" target="_blank" class="btn-g">Council Site</a>
+    <a href="https://www.tamworth.gov.uk/business/help-business/starting-business" target="_blank" class="btn-c">Join for Free</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-in">
+    <div class="hero-kicker">Tamworth · Staffordshire · Your Local Enterprise Hub</div>
+    <h1>Get the right support to<br><em>start and grow</em><br>your Tamworth business</h1>
+    <p class="hero-sub">Your dedicated gateway to local advisers, grants, workspace and networking — right here in Tamworth, Staffordshire.</p>
+
+    <!-- AI SEARCH -->
+    <div class="search-wrap" id="search-wrap">
+      <div class="search-top">
+        <span class="search-lbl">I am looking for…</span>
+        <input id="s-input" type="text" placeholder="e.g. commercial property, startup grant, accountant…" onkeydown="if(event.key==='Enter')doSearch()" />
+        <button id="s-btn" onclick="doSearch()">Search</button>
+      </div>
+      <div class="search-pills">
+        <span class="s-pill" onclick="setQ('commercial office space Tamworth')">Office space</span>
+        <span class="s-pill" onclick="setQ('startup grant funding Tamworth')">Startup grants</span>
+        <span class="s-pill" onclick="setQ('legal advice small business Tamworth')">Legal advice</span>
+        <span class="s-pill" onclick="setQ('business networking events Tamworth')">Networking events</span>
+        <span class="s-pill" onclick="setQ('accounting and tax advice Tamworth')">Accounting</span>
+        <span class="s-pill" onclick="setQ('logistics courier services Tamworth')">Logistics</span>
+        <span class="s-pill" onclick="setQ('business insurance Tamworth')">Insurance</span>
+      </div>
+      <div id="ai-result">
+        <div class="ai-label">🤖 AI Business Adviser</div>
+        <div id="ai-text" class="ai-text"></div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="h-stat"><div class="h-stat-n">40+</div><div class="h-stat-l">Local advisers listed</div></div>
+      <div class="h-stat"><div class="h-stat-n">£25k</div><div class="h-stat-l">Max startup funding</div></div>
+      <div class="h-stat"><div class="h-stat-n">6</div><div class="h-stat-l">Funding programmes</div></div>
+      <div class="h-stat"><div class="h-stat-n">Free</div><div class="h-stat-l">Council support</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PILLARS -->
+<div class="pillars-sec">
+  <div class="sec-in">
+    <div class="pillars">
+      <div class="pillar"><div class="pillar-ico">🎓</div><h3>Learn</h3><p>Free workshops at Ankerside, step-by-step startup guides, and Lunch &amp; Learn sessions tailored for Tamworth.</p><a href="https://www.tamworth.gov.uk/business/help-business/starting-business" target="_blank">Explore resources →</a></div>
+      <div class="pillar"><div class="pillar-ico">🤝</div><h3>Connect</h3><p>BNI Tamworth, Chamber breakfasts, Snowdome conferences — meet fellow founders and local advisers.</p><a href="https://www.greaterbirminghamchambers.com" target="_blank">Find events →</a></div>
+      <div class="pillar"><div class="pillar-ico">🚀</div><h3>Grow</h3><p>Access grants, 0% start-up loans, and fully-funded advisory packages from Staffordshire's Growth Hub.</p><a href="https://www.staffordshiregrowthhub.co.uk" target="_blank">Access funding →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<section class="roadmap-sec" id="roadmap-sec">
+  <div class="sec-in">
+    <div class="sec-kicker">Step by step</div>
+    <h2 class="sec-title">Your Tamworth Start-Up Roadmap</h2>
+    <p class="sec-sub">Six steps to getting your business registered, funded, and thriving in Tamworth Borough.</p>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><div><h3>Register at Companies House</h3><p>Incorporate as a sole trader, limited company, or partnership. A local accountant can advise on the best structure before you register.</p><a class="step-link" href="https://www.gov.uk/set-up-business" target="_blank">gov.uk/set-up-business →</a></div></div>
+      <div class="step"><div class="step-n">2</div><div><h3>Contact Tamworth Borough Council</h3><p>Reach the Economic Development team for Business Rates relief, town centre grants up to £10,000, and to join the free Business Hub.</p><a class="step-link" href="https://www.tamworth.gov.uk/business/help-business/funding-and-support" target="_blank">tamworth.gov.uk/business →</a></div></div>
+      <div class="step"><div class="step-n">3</div><div><h3>Apply for Start-Up Funding</h3><p>Staffordshire County Council offers 0% loans of £3,000–£5,000. Tamworth Borough grants of £500–£1,500 plus 12 hours of free support for businesses under 3 years old.</p><a class="step-link" href="https://www.staffordshiregrowthhub.co.uk" target="_blank">Staffordshire Growth Hub →</a></div></div>
+      <div class="step"><div class="step-n">4</div><div><h3>Find Your Workspace</h3><p>Philip Dix House (Tamworth Enterprise Centre) — hot-desking, meeting rooms, and serviced offices in the town centre. Free car park, 10 minutes from the station.</p><a class="step-link" href="https://www.tamworth.gov.uk/about-enterprise-centre" target="_blank">Tamworth Enterprise Centre →</a></div></div>
+      <div class="step"><div class="step-n">5</div><div><h3>Get Legal &amp; Financial Advice</h3><p>Engage a local solicitor for commercial law and an accountant for tax strategy. The Chamber of Commerce offers free mentoring introductions for new members.</p><a class="step-link" href="https://www.greaterbirminghamchambers.com/lichfield-and-tamworth" target="_blank">Greater Birmingham Chambers →</a></div></div>
+      <div class="step"><div class="step-n">6</div><div><h3>Join the Network &amp; Get Found</h3><p>Attend BNI Tamworth and Chamber events. List your business on this directory so local customers can find you from day one.</p><a class="step-link" href="https://www.tamworth.gov.uk/business" target="_blank">List your business →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTORY -->
+<section class="dir-sec" id="dir-sec">
+  <div class="sec-in">
+    <div class="sec-kicker">Adviser Marketplace</div>
+    <h2 class="sec-title">Find a local adviser or service</h2>
+    <p class="sec-sub">Vetted Tamworth and Staffordshire firms across every discipline. Filter by category, then click "View Profile" to visit their site.</p>
+    <div class="dir-tabs">
+      <button class="dtab on" onclick="fc('all',this)">All</button>
+      <button class="dtab" onclick="fc('l',this)">Legal</button>
+      <button class="dtab" onclick="fc('f',this)">Finance &amp; Grants</button>
+      <button class="dtab" onclick="fc('p',this)">Property</button>
+      <button class="dtab" onclick="fc('lo',this)">Logistics</button>
+      <button class="dtab" onclick="fc('in',this)">Insurance</button>
+      <button class="dtab" onclick="fc('m',this)">Marketing &amp; Web</button>
+    </div>
+    <div class="cards" id="cg">
+
+      <!-- LEGAL -->
+      <div class="card" data-c="l"><div class="card-ico i-l">⚖️</div><h4>Pickering &amp; Butters</h4><span class="spec t-l">Commercial Law</span><p>Long-standing Tamworth firm for commercial property, business law, and contracts for growing SMEs.</p><div class="card-links"><a class="card-link" href="https://www.pickeringandbutters.co.uk" target="_blank">🌐 pickeringandbutters.co.uk</a><a class="card-link" href="tel:01827215799">📞 01827 215799</a></div><a class="vbtn" href="https://www.pickeringandbutters.co.uk" target="_blank">View Profile →</a></div>
+
+      <div class="card" data-c="l"><div class="card-ico i-l">⚖️</div><h4>Ansons Solicitors</h4><span class="spec t-l">Corporate &amp; Employment</span><p>Corporate law, employment contracts, and commercial dispute resolution across Staffordshire.</p><div class="card-links"><a class="card-link" href="https://www.ansons.co.uk" target="_blank">🌐 ansons.co.uk</a><a class="card-link" href="tel:01543267999">📞 01543 267999</a></div><a class="vbtn" href="https://www.ansons.co.uk" target="_blank">View Profile →</a></div>
+
+      <!-- FINANCE -->
+      <div class="card" data-c="f"><div class="card-ico i-f">📊</div><h4>Azets (Baldwins)</h4><span class="spec t-f">Accounting &amp; Tax</span><p>Robust accounting, tax strategy, R&amp;D credits, and advisory services for ambitious SMEs in the region.</p><div class="card-links"><a class="card-link" href="https://www.azets.co.uk" target="_blank">🌐 azets.co.uk</a></div><a class="vbtn" href="https://www.azets.co.uk/find-an-office/" target="_blank">View Profile →</a></div>
+
+      <div class="card" data-c="f"><div class="card-ico i-f">📊</div><h4>Staffordshire Growth Hub</h4><span class="spec t-f">Grants &amp; Funding</span><p>Free Tamworth-dedicated advisor for grant signposting, business diagnostics, and growth programmes.</p><div class="card-links"><a class="card-link" href="https://www.staffordshiregrowthHub.co.uk" target="_blank">🌐 staffordshiregrowthHub.co.uk</a><a class="card-link" href="tel:03001118002">📞 0300 111 8002</a></div><a class="vbtn" href="https://www.staffordshiregrowthHub.co.uk" target="_blank">View Profile →</a></div>
+
+      <div class="card" data-c="f"><div class="card-ico i-f">🏛️</div><h4>Greater Birmingham Chambers</h4><span class="spec t-f">Mentoring &amp; Networks</span><p>Lichfield &amp; Tamworth division — mentoring introductions, networking events, and business support.</p><div class="card-links"><a class="card-link" href="https://www.greaterbirminghamchambers.com" target="_blank">🌐 greaterbirminghamchambers.com</a></div><a class="vbtn" href="https://www.greaterbirminghamchambers.com/lichfield-and-tamworth" target="_blank">View Profile →</a></div>
+
+      <!-- PROPERTY -->
+      <div class="card" data-c="p"><div class="card-ico i-p">🏢</div><h4>Tamworth Enterprise Centre</h4><span class="spec t-p">Serviced Offices</span><p>Philip Dix House — hot-desking, meeting rooms, and serviced offices in the town centre with free parking.</p><div class="card-links"><a class="card-link" href="https://www.tamworth.gov.uk/about-enterprise-centre" target="_blank">🌐 tamworth.gov.uk/enterprise</a></div><a class="vbtn" href="https://www.tamworth.gov.uk/about-enterprise-centre" target="_blank">View Profile →</a></div>
+
+      <div class="card" data-c="p"><div class="card-ico i-p">🏢</div><h4>Burley Browne</h4><span class="spec t-p">Commercial Agency</span><p>Commercial agents for retail, industrial, and office units across Tamworth and Staffordshire.</p><div class="card-links"><a class="card-link" href="https://www.burleybrowne.co.uk" target="_blank">🌐 burleybrowne.co.uk</a></div><a class="vbtn" href="https://www.burleybrowne.co.uk" target="_blank">View Profile →</a></div>
+
+      <div class="card" data-c="p"><div class="card-ico i-p">🌳</div><h4>Packington Hall Estate</h4><span class="spec t-p">Prestige Rural Offices</span><p>Prestigious rural estate offices just outside Tamworth, ideal for established businesses seeking character space.</p><div class="card-links"><a class="card-link" href="https://www.packingtonhall.co.uk" target="_blank">🌐 packingtonhall.co.uk</a></div><a class="vbtn" href="https://www.packingtonhall.co.uk" target="_blank">View Profile →</a></div>
+
+      <!-- LOGISTICS -->
+      <div class="card" data-c="lo"><div class="card-ico i-lo">🚚</div><h4>APC Overnight Tamworth</h4><span class="spec t-lo">Courier &amp; Freight</span><p>Major local courier hub offering next-day B2B parcel and freight delivery across the UK.</p><div class="card-links"><a class="card-link" href="https://www.apc-overnight.com" target="_blank">🌐 apc-overnight.com</a></div><a class="vbtn" href="https://www.apc-overnight.com" target="_blank">View Profile →</a></div>
+
+      <div class="card" data-c="lo"><div class="card-ico i-lo">📦</div><h4>UPS Birch Coppice</h4><span class="spec t-lo">Logistics Hub</span><p>UPS regional hub at Birch Coppice Business Park for reliable domestic and international shipping.</p><div class="card-links"><a class="card-link" href="https://www.ups.com/gb/en/locate.page" target="_blank">🌐 ups.com</a></div><a class="vbtn" href="https://www.ups.com/gb/en/locate.page" target="_blank">View Profile →</a></div>
+
+      <!-- INSURANCE -->
+      <div class="card" data-c="in"><div class="card-ico i-in">🛡️</div><h4>NFU Mutual Tamworth</h4><span class="spec t-in">Business Insurance</span><p>Highly regarded local office for business, agricultural, and commercial property insurance cover.</p><div class="card-links"><a class="card-link" href="https://www.nfumutual.co.uk/find-an-agent/" target="_blank">🌐 nfumutual.co.uk</a></div><a class="vbtn" href="https://www.nfumutual.co.uk/find-an-agent/" target="_blank">View Profile →</a></div>
+
+      <div class="card" data-c="in"><div class="card-ico i-in">🛡️</div><h4>Howden Insurance</h4><span class="spec t-in">SME Cover</span><p>Local specialists in tailored small business and professional liability insurance solutions.</p><div class="card-links"><a class="card-link" href="https://www.howdeninsurance.co.uk" target="_blank">🌐 howdeninsurance.co.uk</a></div><a class="vbtn" href="https://www.howdeninsurance.co.uk" target="_blank">View Profile →</a></div>
+
+      <!-- MARKETING -->
+      <div class="card" data-c="m"><div class="card-ico i-m">📣</div><h4>Embello (Promotional)</h4><span class="spec t-m">Branded Merchandise</span><p>Founded in Tamworth at age 16, Embello is now a nationally recognised brand in promotional printing.</p><div class="card-links"><a class="card-link" href="https://www.embello.com" target="_blank">🌐 embello.com</a></div><a class="vbtn" href="https://www.embello.com" target="_blank">View Profile →</a></div>
+
+      <div class="card" data-c="m"><div class="card-ico i-m">✍️</div><h4>Osborn Communications</h4><span class="spec t-m">PR &amp; Content</span><p>Strategic PR and content writing for businesses seeking consistent, impactful audience engagement.</p><div class="card-links"><a class="card-link" href="https://www.greaterbirminghamchambers.com" target="_blank">🌐 Via Chamber →</a></div><a class="vbtn" href="https://www.greaterbirminghamchambers.com" target="_blank">View Profile →</a></div>
+
+      <div class="card" data-c="m"><div class="card-ico i-m">💻</div><h4>Digital Islands</h4><span class="spec t-m">Digital &amp; Web Support</span><p>Specialists running the Tamworth Town Centre Business Hub digital support programme for local SMEs.</p><div class="card-links"><a class="card-link" href="https://tamworth-town-centre-business-hub.mn.co" target="_blank">🌐 Business Hub Platform</a></div><a class="vbtn" href="https://tamworth-town-centre-business-hub.mn.co" target="_blank">View Profile →</a></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FUNDING -->
+<section class="fund-sec" id="fund-sec">
+  <div class="sec-in">
+    <div class="sec-kicker">Grants &amp; Finance</div>
+    <h2 class="sec-title">Local support &amp; funding</h2>
+    <p class="sec-sub">Active funding for Tamworth businesses. Always verify directly with each provider for current eligibility windows.</p>
+    <div class="fund-grid">
+      <div class="fc"><span class="fc-badge">Active</span><h4>Tamworth Startup Grant</h4><div class="fc-amt">£500–£1,500</div><p>For Tamworth residents trading under 3 years with up to 5 employees. Includes 12 hrs free support.</p><a href="https://www.tamworth.gov.uk/business/help-business/funding-and-support" target="_blank">Apply via Council →</a></div>
+      <div class="fc"><span class="fc-badge">Active</span><h4>Town Centre Footfall Grant</h4><div class="fc-amt">up to £10,000</div><p>For registered town centre businesses funding events, promotions, or digital marketing initiatives.</p><a href="https://www.tamworth.gov.uk/business/help-business/town-centre-business-help" target="_blank">Apply via Council →</a></div>
+      <div class="fc"><span class="fc-badge">Active</span><h4>Staffordshire 0% Loan</h4><div class="fc-amt">£3,000–£5,000</div><p>Zero-interest county council loans for businesses under five years old. Mentoring support included.</p><a href="https://www.staffordshiregrowthHub.co.uk" target="_blank">Growth Hub →</a></div>
+      <div class="fc"><span class="fc-badge">Active</span><h4>Get Started &amp; Grow</h4><div class="fc-amt">£3k–£5k value</div><p>Fully-funded packages in marketing, web, HR, finance &amp; legal for businesses under five years old.</p><a href="https://www.staffordshire.gov.uk/business/support/get-started-and-grow" target="_blank">Staffordshire CC →</a></div>
+      <div class="fc"><span class="fc-badge">Active</span><h4>IMPACT Investment Ready</h4><div class="fc-amt">Fully Funded</div><p>Five-week programme by Studio Zao helping ambitious Tamworth SMEs secure investment and investors.</p><a href="https://www.tamworth.gov.uk/business/help-business/funding-and-support" target="_blank">tamworth.gov.uk →</a></div>
+      <div class="fc"><span class="fc-badge">National</span><h4>British Business Bank</h4><div class="fc-amt">up to £25,000</div><p>Start-Up Loans and Recovery Loan Scheme for growth capital, with free mentoring support.</p><a href="https://www.british-business-bank.co.uk/finance-hub/start-up-loans/" target="_blank">british-business-bank.co.uk →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="ev-sec" id="ev-sec">
+  <div class="sec-in">
+    <div class="sec-kicker">Events &amp; Networking</div>
+    <h2 class="sec-title">What's on in Tamworth</h2>
+    <p class="sec-sub">Upcoming meetups, conferences, and workshops for local entrepreneurs and business owners.</p>
+    <div class="ev-list">
+      <a class="ev" href="https://www.greaterbirminghamchambers.com/event-calendar/" target="_blank"><div class="ev-dt"><div class="ev-day">12</div><div class="ev-mon">Jun</div></div><div><h4>Lichfield &amp; Tamworth Business at Breakfast</h4><p>Greater Birmingham Chambers quarterly breakfast. Keynote speakers and structured networking.</p><span class="ev-chip">Greater Birmingham Chambers</span><span class="ev-ext">greaterbirminghamchambers.com →</span></div></a>
+      <a class="ev" href="https://www.bni.co.uk/find-a-chapter/" target="_blank"><div class="ev-dt"><div class="ev-day">19</div><div class="ev-mon">Jun</div></div><div><h4>BNI Tamworth Weekly Meeting</h4><p>Structured referral networking — weekly cross-sector business introductions and referrals.</p><span class="ev-chip">Weekly · BNI</span><span class="ev-ext">bni.co.uk →</span></div></a>
+      <a class="ev" href="https://www.snowdome.co.uk/corporate" target="_blank"><div class="ev-dt"><div class="ev-day">03</div><div class="ev-mon">Jul</div></div><div><h4>Snowdome Business Conference &amp; Expo</h4><p>Annual conference and exhibition at the Snowdome — meeting rooms, exhibition, and networking dinner.</p><span class="ev-chip">Conference · Tamworth Snowdome</span><span class="ev-ext">snowdome.co.uk/corporate →</span></div></a>
+      <a class="ev" href="https://www.staffordshiregrowthHub.co.uk/events" target="_blank"><div class="ev-dt"><div class="ev-day">17</div><div class="ev-mon">Jul</div></div><div><h4>Growth Hub 1-to-1 Advisor Sessions</h4><p>Free one-to-one with a dedicated Tamworth Growth Hub advisor. Grant signposting and planning.</p><span class="ev-chip">Free · Staffordshire Growth Hub</span><span class="ev-ext">staffordshiregrowthHub.co.uk →</span></div></a>
+      <a class="ev" href="https://www.draytonmanor.co.uk/corporate-events" target="_blank"><div class="ev-dt"><div class="ev-day">07</div><div class="ev-mon">Aug</div></div><div><h4>Drayton Manor Networking Evening</h4><p>Business networking in a unique setting, hosted by the Lichfield &amp; Tamworth Chamber division.</p><span class="ev-chip">Networking · Drayton Manor</span><span class="ev-ext">draytonmanor.co.uk/corporate →</span></div></a>
+      <a class="ev" href="https://www.tamworth.gov.uk/business/help-business/funding-and-support" target="_blank"><div class="ev-dt"><div class="ev-day">04</div><div class="ev-mon">Sep</div></div><div><h4>Free Business Startup Workshop — Ankerside</h4><p>Free workshops on business principles, strategy, and resilience. Delivered with Keele University at Ankerside Shopping Centre.</p><span class="ev-chip">Free · Tamworth Borough Council</span><span class="ev-ext">tamworth.gov.uk →</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBER STORY -->
+<section class="story-sec">
+  <div class="sec-in">
+    <div class="sec-kicker">Member stories</div>
+    <h2 class="sec-title">Tamworth businesses making it happen</h2>
+    <p class="sec-sub">Meet the local entrepreneurs already using Tamworth Hub to connect, grow, and thrive.</p>
+    <div class="story-card">
+      <div class="s-av">KR</div>
+      <div>
+        <p class="s-quote">"Tamworth has everything a growing business needs — the infrastructure, the people, and now a proper place to find them all."</p>
+        <div class="s-name">Kyle Raffo — <a href="https://www.embello.com" target="_blank" style="color:var(--coral)">Embello</a></div>
+        <div class="s-role">Founded in Tamworth age 16 · Now a nationally recognised brand · Keynote speaker at Greater Birmingham Chambers 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partners-sec">
+  <div class="p-lbl">Trusted local &amp; regional partners</div>
+  <div class="p-strip">
+    <a class="p-logo" href="https://www.tamworth.gov.uk/business" target="_blank">Tamworth Borough Council</a>
+    <a class="p-logo" href="https://www.staffordshiregrowthHub.co.uk" target="_blank">Staffordshire Growth Hub</a>
+    <a class="p-logo" href="https://www.greaterbirminghamchambers.com" target="_blank">Greater Birmingham Chambers</a>
+    <a class="p-logo" href="https://www.keele.ac.uk" target="_blank">Keele University</a>
+    <a class="p-logo" href="https://www.british-business-bank.co.uk" target="_blank">British Business Bank</a>
+    <a class="p-logo" href="https://www.staffordshire.gov.uk/business" target="_blank">Staffordshire County Council</a>
+    <a class="p-logo" href="https://www.fsb.org.uk" target="_blank">Federation of Small Businesses</a>
+    <a class="p-logo" href="https://www.princes-trust.org.uk" target="_blank">Prince's Trust</a>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <h2>Ready to grow your business in Tamworth?</h2>
+  <p>Join the community of local entrepreneurs and access advisers, grants, and networking — all in one place, for free.</p>
+  <div class="cta-row">
+    <a class="btn-w" href="https://www.tamworth.gov.uk/business/help-business/starting-business" target="_blank">Get Free Support</a>
+    <a class="btn-cl" href="mailto:business@tamworth.gov.uk">List Your Business</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Tamworth<em>Hub</em></div>
+  <div class="footer-links">
+    <a href="https://www.tamworth.gov.uk/business" target="_blank">Council Business Portal</a>
+    <a href="https://www.staffordshiregrowthHub.co.uk" target="_blank">Staffordshire Growth Hub</a>
+    <a href="https://www.greaterbirminghamchambers.com" target="_blank">Chamber of Commerce</a>
+    <a href="https://www.british-business-bank.co.uk" target="_blank">British Business Bank</a>
+    <a href="https://www.gov.uk/business-finance-support" target="_blank">Gov.uk Business Finance</a>
+    <a href="mailto:business@tamworth.gov.uk">Contact the Team</a>
+  </div>
+  <p>StartupTamworth.co.uk · Serving entrepreneurs across Tamworth, Staffordshire · In partnership with Tamworth Borough Council · © 2025</p>
+</footer>
+
+<script>
+function scrollTo(id){
+  const el=document.querySelector(id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function setQ(q){
+  document.getElementById('s-input').value=q;
+  doSearch();
+}
+function fc(cat,btn){
+  document.querySelectorAll('.dtab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.c===cat)?'flex':'none';
+  });
+}
+
+async function doSearch(){
+  const q=document.getElementById('s-input').value.trim();
+  if(!q)return;
+  const box=document.getElementById('ai-result');
+  const txt=document.getElementById('ai-text');
+  box.style.display='block';
+  txt.innerHTML='<div class="ai-loading">Searching Tamworth business resources<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>';
+
+  const DIRECTORY=`
+Pickering & Butters: commercial law, business law, commercial property. Website: pickeringandbutters.co.uk. Phone: 01827 215799.
+Ansons Solicitors: corporate law, employment law, commercial disputes. Website: ansons.co.uk. Phone: 01543 267999.
+Azets (Baldwins): accounting, tax, audit, R&D credits, SME advisory. Website: azets.co.uk.
+Staffordshire Growth Hub: grants, funding, business advisors, free 1-to-1. Website: staffordshiregrowthHub.co.uk. Phone: 0300 111 8002. Email: GrowthHub@staffordshire.gov.uk.
+Greater Birmingham Chambers (Lichfield & Tamworth): mentoring, networking, business events, Chamber membership. Website: greaterbirminghamchambers.com.
+Tamworth Enterprise Centre (Philip Dix House): serviced offices, hot-desking, meeting rooms, town centre. Website: tamworth.gov.uk/about-enterprise-centre.
+Burley Browne: commercial property agents, retail units, industrial units. Website: burleybrowne.co.uk.
+Packington Hall Estate: prestige rural offices outside Tamworth. Website: packingtonhall.co.uk.
+Kingston CP: industrial and retail commercial property. Website: kingstoncp.co.uk.
+APC Overnight Tamworth: courier, next-day parcel delivery, freight. Website: apc-overnight.com.
+UPS Birch Coppice: logistics hub, domestic and international shipping. Website: ups.com.
+NFU Mutual Tamworth: business insurance, agricultural insurance, commercial property insurance. Website: nfumutual.co.uk.
+Howden Insurance: small business insurance, professional liability cover. Website: howdeninsurance.co.uk.
+Embello: branded merchandise, promotional printing, marketing. Website: embello.com.
+Osborn Communications: PR, content writing, strategic communications. Via Chamber.
+Digital Islands: digital support, web, social media for town centre businesses. Website: tamworth-town-centre-business-hub.mn.co.
+Tamworth Borough Council: business rates, startup grants (£500-£1500), town centre footfall grants (up to £10,000), Business Hub. Email: business@tamworth.gov.uk. Website: tamworth.gov.uk/business.
+Staffordshire County Council: 0% startup loans £3,000-£5,000, Get Started & Grow funded packages. Website: staffordshire.gov.uk/business.
+British Business Bank: Start-Up Loans up to £25,000, Recovery Loan Scheme. Website: british-business-bank.co.uk.
+IMPACT Investment Readiness Programme: delivered by Studio Zao, 5-week programme for SMEs seeking investment.
+BNI Tamworth: weekly business networking and referrals. Website: bni.co.uk.
+Snowdome Tamworth: corporate events, conferences, meeting rooms. Website: snowdome.co.uk/corporate.
+Drayton Manor: corporate networking events, conference facilities. Website: draytonmanor.co.uk/corporate-events.
+Keele University: business workshops, entrepreneurship training, delivered in partnership with Tamworth Borough Council. Free workshops at Ankerside Shopping Centre.
+Prince's Trust: business support for 18-30 year olds. Website: princes-trust.org.uk.
+Federation of Small Businesses (FSB): membership, legal advice, networking. Website: fsb.org.uk.
+Tamworth Library Start-up Hub: business information, market reports, funding factsheets.
+`;
+
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:`You are the AI business adviser for Tamworth Hub, a local enterprise portal for Tamworth, Staffordshire, UK. Answer questions about starting and growing a business in Tamworth using the local directory below. Be helpful, specific, and always recommend the most relevant local contacts. Include their website URLs when relevant. Keep answers concise (2-4 short paragraphs max). Always end with a practical next step.\n\nLOCAL DIRECTORY:\n${DIRECTORY}`,
+        messages:[{role:'user',content:q}]
+      })
+    });
+    const data=await resp.json();
+    const answer=data.content?.find(b=>b.type==='text')?.text||'Sorry, I could not generate a response. Please try again.';
+    txt.innerHTML=answer.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>');
+  }catch(e){
+    txt.innerHTML='<em>Search is temporarily unavailable. Please browse the directory below or contact <strong>business@tamworth.gov.uk</strong> for direct support.</em>';
+  }
+}
+</script>
